@@ -45,10 +45,8 @@ export function hasReachedLimit(
 ): boolean {
   const limit = SUBSCRIPTION_LIMITS[tier][limitType]
 
-  // If the limit is "Unlimited", the user hasn't reached the limit
   if (limit === "Unlimited") return false
 
-  // Otherwise, check if the current usage has reached or exceeded the limit
   return currentUsage >= (limit as number)
 }
 
@@ -85,4 +83,36 @@ export function getLimitMessage(
   }
 
   return `You have ${remaining} ${limitType.replace(/_/g, " ")} remaining this month.`
+}
+
+// Stub implementation of updateMonthlyUsage for usage in route handlers
+export async function updateMonthlyUsage(
+  userId: string,
+  limitType: keyof SubscriptionLimits,
+  incrementBy: number
+): Promise<void> {
+  // This is a stub placeholder. Replace with actual database logic.
+  // Example implementation could use Prisma, Mongoose, etc.
+  // await db.user.update({ ... });
+  return
+}
+
+/**
+ * Helper async function to check subscription limits for a user for a particular limitType.
+ * Returns true if the user can perform the action, false if the limit has been reached.
+ * This is a placeholder and should be replaced with actual database logic in production.
+ */
+export async function checkSubscriptionLimits(
+  userId: string,
+  limitType: keyof SubscriptionLimits,
+): Promise<boolean> {
+  // TODO: Replace this stub with code that fetches actual usage/tier from your database
+
+  // For demonstration: Assume we fetch this for the user
+  // e.g., const { tier, usage } = await db.getUserSubscriptionAndUsage(userId)
+  // Here, we'll mock example values:
+  const tier: SubscriptionTier = "Seedling" // Default for stub
+  const currentUsage = 0 // Default (no usage for stub)
+
+  return !hasReachedLimit(tier, limitType, currentUsage)
 }
